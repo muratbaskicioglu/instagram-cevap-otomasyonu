@@ -48,6 +48,7 @@ class Motor:
         self.sonraki_tarama = 0.0
         self.bekle = 0.0
         self.yenileme_bekle = 0.0
+        self.sayaclar = {}                   # gönderi → (yorum sayısı, bu ana kadar yine de oku)
         self.taban_yerel = False             # taban bilgisayarın saatiyle yazıldı, ilk taramada düzelt
         self._acilis()
 
@@ -303,8 +304,16 @@ class Motor:
             self.depo.koy("taban", self.depo.al("taban") + self.ig.saat_farki)
             self.taban_yerel = False
         taban = int(self.depo.al("taban"))
-        bulunan, aksayan = [], 0
-        for g in gonderiler:
+        bulunan, aksayan, okunan = [], 0, {}
+        for sira, g in enumerate(gonderiler):
+            gid, sayi = str(g["id"]), g.get("comments_count")
+            eski, oku_bitis = self.sayaclar.get(gid, (0, 0.0))
+            degisti = sayi != eski
+            # İlk 10 gönderi hep okunur; eskiler yalnız yorum sayısı değişince ve sonraki 10 dakika
+            # (Instagram sayıyı yorumdan önce artırabilir).
+            if sira >= 10 and sayi is not None and not degisti and self._saat() >= oku_bitis:
+                continue
+            okunan[gid] = (sayi, self._saat() + 600 if degisti else oku_bitis)
             imlec = None
             for _ in range(5):  # tek turda gönderi başına en çok 250 yorum
                 try:
@@ -314,6 +323,8 @@ class Motor:
                     aksayan += e.tur == "gecici"
                     if e.tur not in ("kisi", "gecici") or aksayan > 1:
                         raise
+                    if e.tur == "gecici":
+                        okunan.pop(gid, None)
                     break
                 yeni = []
                 for y in sayfa:
@@ -325,7 +336,9 @@ class Motor:
                 if not yeni or not imlec:
                     break
         bulunan.sort(key=lambda b: b[0])
-        return sum(self._yorumu_isle(hesap, kelime, *b) for b in bulunan)
+        yeni_kisi = sum(self._yorumu_isle(hesap, kelime, *b) for b in bulunan)
+        self.sayaclar.update(okunan)  # en sonda: yarıda kalan tur baştan okunur
+        return yeni_kisi
 
     def _bizim(self, hesap, kisi_id, ad):
         return (kisi_id and kisi_id in (hesap["id"], hesap.get("uygulama_id"))) or \

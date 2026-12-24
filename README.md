@@ -24,7 +24,7 @@ Kurulumda yapay zeka yardımı istersen klasörü Claude Code gibi bir araçta a
 
 ## Nasıl çalışır
 
-1. Son 10 gönderinin yorumlarına 2 dakikada bir bakar. İlk açılıştan önceki yorumlara bakmaz. Aracı 24 saatten kısa süre kapatırsan aradaki yorumları açılınca işler.
+1. Son 500 gönderinin yorumlarına 2 dakikada bir bakar. İlk açılıştan önceki yorumlara bakmaz. Aracı 24 saatten kısa süre kapatırsan aradaki yorumları açılınca işler.
 2. Yorum yalnız kelimeden oluşuyorsa ya da yanında "gönder", "lütfen" gibi bir istek varsa eşleşir. Kelime başka bir cümlenin içinde geçiyorsa karar her zaman sana kalır.
 3. Önce yoruma cevap verir, sonra ilk mesajı atar.
 4. Kişi cevap yazarsa ikinci mesaj gider. Bağlantını ikinci mesaja koy; ilk mesajda bağlantı kabul edilmez.

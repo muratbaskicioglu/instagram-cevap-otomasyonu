@@ -50,6 +50,7 @@ class SahteInstagram(ThreadingHTTPServer):
                             "permalink": "https://www.instagram.com/p/ornek/"}]
         self.yorumlar, self.kisiler, self.sohbetler = [], {}, {}
         self.giden, self.okunan, self.hatalar, self.sayac = [], [], [], 0
+        self.yorum_okunan = []  # yorumları istenen gönderiler
 
     def calistir(self):
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
@@ -150,8 +151,17 @@ class _Uc(BaseHTTPRequestHandler):
         if p == ["me"]:
             return self._yaz(200, {"user_id": HESAP, "username": "ornek.hesap", "id": "9000001"})
         if p[-1] == "media" and p[0] == HESAP:
-            return self._kurulu_hata("media") or self._yaz(200, {"data": s.gonderiler[:int(sorgu["limit"])]})
+            if self._kurulu_hata("media"):
+                return None
+            bas, boy = int(sorgu.get("after", 0)), int(sorgu["limit"])
+            veri = {"data": [{**g, "comments_count": sum(y["_g"] == g["id"] for y in s.yorumlar)}
+                             for g in s.gonderiler[bas:bas + boy]]}
+            if bas + boy < len(s.gonderiler):
+                veri["paging"] = {"cursors": {"after": str(bas + boy)},
+                                  "next": "https://graph.instagram.com/gizli?access_token=gizli"}
+            return self._yaz(200, veri)
         if p[-1] == "comments":
+            s.yorum_okunan.append(p[0])
             if self._kurulu_hata("comments"):
                 return None
             hepsi = [{k: v for k, v in y.items() if k != "_g"} for y in s.yorumlar if y["_g"] == p[0]]

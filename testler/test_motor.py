@@ -225,6 +225,44 @@ class Akis(MotorTesti):
         self.tur()
         self.assertEqual(self.motor.durum()["sayac"]["yazan"], 120)
 
+    def cok_gonderi(self, n=120):
+        g = self.ig.gonderiler[0]
+        self.ig.gonderiler = [{**g, "id": f"m{i}"} for i in range(1, n + 1)]
+
+    def test_eski_gonderiye_yazan_da_gorulur(self):
+        self.cok_gonderi()
+        self.gercek("otomatik")
+        self.tur()
+        self.ig.yorum("eskide", "OTODM", gonderi="m113")
+        self.tur()
+        self.assertEqual(self.kisi("eskide")["durum"], "gonderildi")
+
+    def test_eski_gonderi_yalniz_sayi_degisince_okunur(self):
+        self.cok_gonderi(30)
+        self.ig.yorum("bir", "merhaba", gonderi="m20")
+        self.tur()
+        self.assertIn("m20", self.ig.yorum_okunan)
+        self.assertNotIn("m21", self.ig.yorum_okunan)
+        self.saat.ileri(601)
+        self.ig.yorum_okunan.clear()
+        self.tur()
+        self.assertEqual(sorted(self.ig.yorum_okunan), sorted(f"m{i}" for i in range(1, 11)))
+        self.ig.yorum("iki", "OTODM", gonderi="m20")
+        self.tur()
+        self.assertIsNotNone(self.kisi("iki"))
+
+    def test_eski_gonderi_okunamazsa_sonraki_turda_yine_denenir(self):
+        self.cok_gonderi(30)
+        self.tur()
+        self.ig.yorum("iki", "OTODM", gonderi="m20")
+        for _ in range(11):  # ilk 10 gönderi + m20
+            self.ig.hata("comments", "500")
+        self.tur()
+        self.ig.hatalar.clear()
+        self.saat.ileri(700)
+        self.tur()
+        self.assertIsNotNone(self.kisi("iki"))
+
     def test_atla(self):
         self.gercek()
         self.ig.yorum("bir", "OTODM")

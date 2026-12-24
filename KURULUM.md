@@ -190,7 +190,7 @@ Windows başlatıcısı (`BASLA.bat`) gerçek bir Windows bilgisayarda henüz de
 | Create App uygulama sınırı uyarısı veriyor | Kullanmadığın eski uygulamaları kaldır |
 | Araç anahtarı kabul etmiyor | Anahtarın tamamını, başında ve sonunda boşluk olmadan kopyala. Olmazsa yenisini üret |
 | Deneme kapanmıyor | İkinci mesajda hâlâ yer tutucu duruyor. **Ayarlar**'dan kendi mesajını ve bağlantını yaz, kaydet |
-| Yorum listede yok | Yorum aracın ilk açılışından sonra mı yazıldı, araç 24 saatten uzun kapalı mı kaldı, yorum son 10 gönderiden birinde mi, kendi hesabından mı yazıldı, bak |
+| Yorum listede yok | Yorum aracın ilk açılışından sonra mı yazıldı, araç 24 saatten uzun kapalı mı kaldı, yorum son 500 gönderiden birinde mi, kendi hesabından mı yazıldı, bak |
 | Yorum var, mesaj gitmiyor | **Deneme** kapalı mı, kip **Durdur**'da mı, bak. Sonra adım 1.1'deki **Mesajlara erişime izin ver** ayarını kontrol et |
 | Mesaj gitti, kişi görmüyor | Mesaj istekleri klasörüne baksın |
 | "Belirsiz" hatası | Instagram'dan net cevap gelmedi. Aynı kişiye iki kez gitmesin diye araç yeniden denemez; sohbete kendin bak |

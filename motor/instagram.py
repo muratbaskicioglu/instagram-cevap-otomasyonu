@@ -186,10 +186,20 @@ class Instagram:
                                   "içerik üreticisi hesabı olduğunu kontrol et.")
         return {"id": str(kimlik), "uygulama_id": str(s.get("id") or ""), "ad": s["username"]}
 
-    def gonderiler(self, hesap_id, adet=10):
-        s = self._istek("GET", f"/{quote(hesap_id)}/media",
-                        {"fields": "id,caption,permalink,timestamp", "limit": adet})
-        return (s.get("data") or [])[:adet]
+    def gonderiler(self, hesap_id, adet=500):
+        """Yeniden eskiye bütün gönderiler; eski bir gönderiye yazan da kaçmasın."""
+        hepsi, imlec = [], None
+        while len(hepsi) < adet:
+            sorgu = {"fields": "id,caption,permalink,timestamp,comments_count", "limit": 50}
+            if imlec:
+                sorgu["after"] = imlec
+            s = self._istek("GET", f"/{quote(hesap_id)}/media", sorgu)
+            hepsi += s.get("data") or []
+            sayfa = s.get("paging") or {}
+            imlec = (sayfa.get("cursors") or {}).get("after") if sayfa.get("next") else None
+            if not imlec:
+                break
+        return hepsi[:adet]
 
     def yorumlar(self, gonderi_id, sonrasi=None):
         sorgu = {"fields": "id,text,timestamp,username,from", "limit": 50}
