@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Instagram cevap otomasyonu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <a class="atla-baglanti" href="#liste-basligi">Kişi listesine geç</a>
+
+  <header class="ust">
+    <div class="ust-ad">
+      <h1>Instagram cevap otomasyonu</h1>
+      <span class="hesap" id="hesap"></span>
+      <span class="ornek-rozeti" id="ornek-rozeti" hidden>Örnek veri</span>
+    </div>
+    <div class="ust-dugmeler">
+      <span class="maske-hali" id="maske-hali"></span>
+      <button type="button" class="dugme" id="maske-dugmesi"></button>
+      <button type="button" class="dugme" id="ayar-dugmesi">Ayarlar</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="uyari" id="kopuk" role="alert" hidden></div>
+    <div class="uyari" id="son-hata" role="alert" hidden></div>
+
+    <section class="kumanda" id="kumanda" aria-label="Otomasyonun durumu" hidden>
+      <div class="cumle-alani">
+        <p class="cumle" id="cumle"></p>
+        <p class="tarama"><span id="tarama"></span>
+          <button type="button" class="yazi-dugme" id="tara-dugmesi">Yorumlara şimdi bak</button>
+        </p>
+      </div>
+      <div class="secimler">
+        <div class="kip" role="group" aria-label="Mesajlar nasıl gitsin?" id="kip">
+          <button type="button" data-kip="onay">Onayımla</button>
+          <button type="button" data-kip="otomatik">Otomatik</button>
+          <button type="button" data-kip="durduruldu">Durdur</button>
+        </div>
+        <button type="button" class="anahtar" role="switch" id="deneme" aria-checked="true">
+          <span class="anahtar-yuva" aria-hidden="true"></span>
+          <span><strong>Deneme</strong> <span id="deneme-aciklama"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="baglan" id="baglan" aria-labelledby="baglan-basligi" hidden></section>
+
+    <section id="kisiler" aria-labelledby="liste-basligi">
+      <h2 class="gizli-yazi" id="liste-basligi" tabindex="-1">Yorum yazan kişiler</h2>
+      <div class="sayilar" id="sayilar" role="group" aria-label="Listeyi süz"></div>
+      <div id="liste" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <dialog class="ayarlar" id="ayarlar" aria-labelledby="ayar-basligi"></dialog>
+  <dialog class="soru" id="soru" aria-labelledby="soru-basligi" aria-describedby="soru-metni">
+    <h2 id="soru-basligi"></h2>
+    <p id="soru-metni"></p>
+    <div class="soru-dugmeler">
+      <button type="button" class="dugme" id="soru-hayir">Vazgeç</button>
+      <button type="button" class="dugme ana" id="soru-evet"></button>
+    </div>
+  </dialog>
+  <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+  <noscript>Bu ekran için tarayıcıda JavaScript açık olmalı.</noscript>
+  <script src="ornek.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>
